@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ec.com.pablorcruh.testingapp.productlist.presentation.components.FiltersMenu
 
 @Composable
 fun ProductListScreen(
@@ -73,6 +74,9 @@ fun ProductListScreen(
                              .fillMaxSize()
                              .padding(paddingValue)
                    ) {
+                        FiltersMenu(state =  state) { category ->
+                             productListViewModel.setCategory(category)
+                        }
                         LazyColumn {
                              items(state.products){ product ->
                                   Box(

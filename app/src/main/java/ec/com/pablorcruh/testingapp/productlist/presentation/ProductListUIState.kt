@@ -6,7 +6,8 @@ sealed class ProductListUIState {
     data object Loading: ProductListUIState()
     data class Error(val message: String): ProductListUIState()
     data class Success(
-        //val selectedCategory: String,
-        val products:List<Product>
+        val products:List<Product>,
+        val categories: List<String>,
+        val selectedCategory: String?,
     ): ProductListUIState()
 }

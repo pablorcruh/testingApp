@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
@@ -33,12 +34,22 @@ class ProductListViewModel @Inject constructor(
         _uiState.value = ProductListUIState.Loading
         getProductUseCase()
             .onEach { products ->
-                _uiState.value = ProductListUIState.Success(products)
+                val categories = products.map { it.category }.distinct().sorted()
+                _uiState.value = ProductListUIState.Success(
+                    products = products,
+                    categories = categories,
+                    selectedCategory = null                  )
             }
             .catch { e->
                 _uiState.value = ProductListUIState.Error(e.message.orEmpty())
             }
             .launchIn(viewModelScope)
 
+    }
+
+    fun setCategory(category: String?){
+        viewModelScope.launch {
+
+        }
     }
 }

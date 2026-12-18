@@ -3,6 +3,7 @@ package ec.com.pablorcruh.testingapp.productlist.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import ec.com.pablorcruh.testingapp.productlist.domain.model.SortOption
 import ec.com.pablorcruh.testingapp.productlist.domain.usecases.GetProductUseCase
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,7 +39,9 @@ class ProductListViewModel @Inject constructor(
                 _uiState.value = ProductListUIState.Success(
                     products = products,
                     categories = categories,
-                    selectedCategory = null                  )
+                    selectedCategory = null,
+                    sortOption = SortOption.DISCOUNT
+                    )
             }
             .catch { e->
                 _uiState.value = ProductListUIState.Error(e.message.orEmpty())
@@ -51,5 +54,9 @@ class ProductListViewModel @Inject constructor(
         viewModelScope.launch {
 
         }
+    }
+
+    fun setSortOption(sortOption: SortOption){
+
     }
 }
